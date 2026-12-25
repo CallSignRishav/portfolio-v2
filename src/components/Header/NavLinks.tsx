@@ -39,8 +39,11 @@ const NavLinks = ({ variant }: PropsType) => {
 							aria-current={isActive ? "location" : undefined}
 							className={cn(
 								"relative flex min-h-11 items-center transition-colors duration-300 hover:text-white",
-								variant === "sidebar" ? "px-6" : "px-2.5",
-								isActive ? "text-white" : "text-white/60",
+								variant === "sidebar"
+									? "bg-slate-900/50 px-6 text-white backdrop-blur-sm"
+									: "px-2.5",
+								variant === "bar" &&
+									(isActive ? "text-white" : "text-white/60"),
 							)}>
 							{isActive && (
 								<motion.span
@@ -50,7 +53,10 @@ const NavLinks = ({ variant }: PropsType) => {
 										visualDuration: 0.3,
 										bounce: 0.15,
 									}}
-									className="absolute inset-0 bg-slate-700/60 shadow-md shadow-white/10"
+									className={cn(
+										"absolute inset-0 shadow-md shadow-white/10",
+										variant === "bar" && "bg-slate-700/60",
+									)}
 								/>
 							)}
 							<span className="relative">{label}</span>

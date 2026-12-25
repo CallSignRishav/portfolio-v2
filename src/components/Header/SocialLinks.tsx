@@ -32,7 +32,7 @@ const SocialLinks = () => {
 							whileTap={{ scale: 0.9 }}
 							href={href}
 							aria-label={label}
-							className="flex size-11 items-center justify-center text-white/60 transition-colors duration-300 hover:text-white">
+							className="flex size-11 items-center justify-center text-white/50 transition-colors duration-300 hover:text-white">
 							<svg
 								aria-hidden="true"
 								viewBox={viewBox}

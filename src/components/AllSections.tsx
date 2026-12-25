@@ -57,7 +57,7 @@ const AllSections = () => {
 		<div className="font-inter lg:short:py-10 space-y-20 py-12 text-white/80 lg:space-y-28 lg:py-24">
 			<section
 				id="about"
-				className="scroll-mt-20 space-y-5 lg:scroll-mt-0">
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0 lg:text-justify">
 				<SectionHeading>About</SectionHeading>
 
 				<p className="px-5 text-white/50">
@@ -152,11 +152,11 @@ const AllSections = () => {
 			</section>
 
 			<section
-				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0 lg:space-y-10 lg:text-justify"
 				id="experience">
 				<SectionHeading>Experiences</SectionHeading>
 
-				<div className="space-y-5">
+				<div className="space-y-5 lg:space-y-8">
 					{experiences.map((details, index) => {
 						return (
 							<ExperienceCard
@@ -173,7 +173,7 @@ const AllSections = () => {
 			</section>
 
 			{/* <section
-				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0 lg:text-justify"
 				id="projects">
 				<SectionHeading>Projects</SectionHeading>
 
@@ -192,7 +192,7 @@ const AllSections = () => {
 			</section> */}
 
 			<section
-				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0 lg:text-justify"
 				id="skills">
 				<SectionHeading>Skills</SectionHeading>
 
@@ -208,7 +208,7 @@ const AllSections = () => {
 			</section>
 
 			<section
-				className="min-h-[80dvh] scroll-mt-20 space-y-5 lg:scroll-mt-0"
+				className="min-h-[80dvh] scroll-mt-20 space-y-5 lg:scroll-mt-0 lg:text-justify"
 				id="contact">
 				<SectionHeading>Contact</SectionHeading>
 

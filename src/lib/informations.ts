@@ -122,6 +122,7 @@ export const techSkills = [
 	{
 		title: "Frontend",
 		items: [
+			"Nodejs",
 			"React",
 			"Nextjs",
 			"Tailwind CSS",

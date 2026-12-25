@@ -66,7 +66,7 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Input
-										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
+										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40 lg:h-9"
 										placeholder="Enter your name"
 										autoComplete="name"
 										{...field}
@@ -88,7 +88,7 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Input
-										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
+										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40 lg:h-9"
 										placeholder="email@example.com"
 										type="email"
 										autoComplete="email"
@@ -111,7 +111,7 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Textarea
-										className="min-h-28 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
+										className="min-h-28 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40 lg:min-h-24"
 										placeholder="Enter your message"
 										{...field}
 									/>
@@ -128,7 +128,7 @@ const ContactForm = () => {
 							type="submit"
 							size={"lg"}
 							disabled={rhForm.formState.isSubmitting}
-							className="h-11 w-28 cursor-pointer rounded-none bg-slate-200 text-slate-900 shadow-white/10 transition-[background-color,box-shadow] hover:bg-white hover:shadow-md focus-visible:ring-blue-400">
+							className="h-11 w-28 cursor-pointer rounded-none bg-slate-900/75 text-slate-200 shadow-white/10 transition-[background-color,box-shadow] hover:bg-slate-900/50 hover:shadow-md focus-visible:ring-blue-400 lg:h-10">
 							<motion.button
 								whileHover={{ y: -2 }}
 								whileTap={{ scale: 0.96 }}>

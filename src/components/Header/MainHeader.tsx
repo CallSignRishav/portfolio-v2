@@ -29,22 +29,24 @@ const MainHeader = () => {
 					<motion.p
 						{...entrance(0.12)}
 						className="mt-3 max-w-sm text-base text-pretty text-white/50">
-						My focus is simple - write code that&apos;s clean, runs
-						fast, and solves real problems without unnecessary
-						complexity.
+						My focus is simple — write code that&apos;s clean,{" "}
+						<br className="hidden lg:block" />
+						runs fast, and solves real problems without{" "}
+						<br className="hidden lg:block" />
+						unnecessary complexity.
 					</motion.p>
 				</div>
 
 				<nav
 					aria-label="Sections"
-					className="hidden lg:block">
+					className="-mt-2.5 hidden lg:block">
 					<NavLinks variant="sidebar" />
 				</nav>
 			</div>
 
 			<motion.div
 				{...entrance(0.18)}
-				className="mt-5 lg:mt-0">
+				className="mt-5 lg:mt-0 lg:-mb-2.5">
 				<SocialLinks />
 			</motion.div>
 		</header>

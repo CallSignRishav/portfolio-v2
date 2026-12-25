@@ -36,7 +36,10 @@ const ExperienceCard = ({
 					<div className="space-y-5">
 						<p className="text-base text-white/50">{description}</p>
 
-						<TagList items={technologies} />
+						<TagList
+							items={technologies}
+							className="lg:gap-4"
+						/>
 					</div>
 				</CardContent>
 			</Card>

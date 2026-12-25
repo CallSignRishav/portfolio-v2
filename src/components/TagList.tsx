@@ -32,6 +32,7 @@ const TagList = ({ items, className, tagClassName }: PropsType) => {
 				return (
 					<motion.li
 						key={item}
+						className="flex"
 						variants={tagVariants}>
 						<Badge
 							variant={"outline"}
