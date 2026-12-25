@@ -1,23 +1,38 @@
+import * as motion from "motion/react-client";
 import NameLink from "./NameLink";
 import NavLinks from "./NavLinks";
 import SocialLinks from "./SocialLinks";
+
+const entrance = (delay: number) => ({
+	initial: { opacity: 0, y: 12 },
+	animate: { opacity: 1, y: 0 },
+	transition: { duration: 0.3, delay, ease: "easeOut" as const },
+});
 
 const MainHeader = () => {
 	return (
 		<header className="font-inter lg:short:py-10 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:min-h-fit lg:w-[48%] lg:flex-col lg:justify-between lg:gap-8 lg:py-24">
 			<div className="short:gap-8 flex flex-col gap-16">
 				<div className="flex flex-col">
-					<h1 className="text-4xl font-bold text-white/80 lg:text-5xl">
+					<motion.h1
+						{...entrance(0)}
+						className="text-4xl font-bold text-white/80 lg:text-5xl">
 						<NameLink />
-					</h1>
+					</motion.h1>
 
-					<p className="mt-3 text-xl text-white/80">Web Developer</p>
+					<motion.p
+						{...entrance(0.06)}
+						className="mt-3 text-xl text-white/80">
+						Web Developer
+					</motion.p>
 
-					<p className="mt-3 max-w-sm text-base text-pretty text-white/50">
+					<motion.p
+						{...entrance(0.12)}
+						className="mt-3 max-w-sm text-base text-pretty text-white/50">
 						My focus is simple - write code that&apos;s clean, runs
 						fast, and solves real problems without unnecessary
 						complexity.
-					</p>
+					</motion.p>
 				</div>
 
 				<nav
@@ -27,9 +42,11 @@ const MainHeader = () => {
 				</nav>
 			</div>
 
-			<div className="mt-5 lg:mt-0">
+			<motion.div
+				{...entrance(0.18)}
+				className="mt-5 lg:mt-0">
 				<SocialLinks />
-			</div>
+			</motion.div>
 		</header>
 	);
 };

@@ -1,3 +1,5 @@
+import * as motion from "motion/react-client";
+
 const socials = [
 	{
 		label: "GitHub",
@@ -25,7 +27,9 @@ const SocialLinks = () => {
 			{socials.map(({ label, href, viewBox, path }) => {
 				return (
 					<li key={label}>
-						<a
+						<motion.a
+							whileHover={{ y: -3 }}
+							whileTap={{ scale: 0.9 }}
 							href={href}
 							aria-label={label}
 							className="flex size-11 items-center justify-center text-white/60 transition-colors duration-300 hover:text-white">
@@ -36,7 +40,7 @@ const SocialLinks = () => {
 								xmlns="http://www.w3.org/2000/svg">
 								<path d={path} />
 							</svg>
-						</a>
+						</motion.a>
 					</li>
 				);
 			})}

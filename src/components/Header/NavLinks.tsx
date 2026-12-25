@@ -3,6 +3,7 @@
 import { activeIdAtom } from "@/lib/atoms";
 import { cn } from "@/lib/utils";
 import { useAtomValue } from "jotai";
+import { motion } from "motion/react";
 
 const links = [
 	{ id: "about", label: "About" },
@@ -20,7 +21,8 @@ const NavLinks = ({ variant }: PropsType) => {
 	const activeId = useAtomValue(activeIdAtom) || "about";
 
 	return (
-		<ul
+		<motion.ul
+			layoutRoot
 			className={cn(
 				"flex uppercase",
 				variant === "sidebar"
@@ -41,14 +43,22 @@ const NavLinks = ({ variant }: PropsType) => {
 								isActive ? "text-white" : "text-white/60",
 							)}>
 							{isActive && (
-								<span className="absolute inset-0 bg-slate-700/60" />
+								<motion.span
+									layoutId={`active-section-${variant}`}
+									transition={{
+										type: "spring",
+										visualDuration: 0.3,
+										bounce: 0.15,
+									}}
+									className="absolute inset-0 bg-slate-700/60"
+								/>
 							)}
 							<span className="relative">{label}</span>
 						</a>
 					</li>
 				);
 			})}
-		</ul>
+		</motion.ul>
 	);
 };
 

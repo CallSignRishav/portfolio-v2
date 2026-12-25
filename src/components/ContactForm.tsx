@@ -4,6 +4,7 @@ import { sendEmail } from "@/Hooks/email";
 import { contactFormSchema } from "@/lib/schemas";
 import { ContactFormDataType } from "@/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
@@ -123,15 +124,35 @@ const ContactForm = () => {
 
 					<div className="flex justify-end">
 						<Button
+							asChild
 							type="submit"
 							size={"lg"}
 							disabled={rhForm.formState.isSubmitting}
 							className="h-11 w-28 cursor-pointer rounded-none bg-slate-200 text-slate-900 transition-colors hover:bg-white focus-visible:ring-blue-400">
-							{rhForm.formState.isSubmitting ? (
-								<Spinner />
-							) : (
-								"Submit"
-							)}
+							<motion.button
+								whileHover={{ y: -2 }}
+								whileTap={{ scale: 0.96 }}>
+								<AnimatePresence
+									mode="wait"
+									initial={false}>
+									<motion.span
+										key={
+											rhForm.formState.isSubmitting
+												? "sending"
+												: "idle"
+										}
+										initial={{ opacity: 0, y: 6 }}
+										animate={{ opacity: 1, y: 0 }}
+										exit={{ opacity: 0, y: -6 }}
+										transition={{ duration: 0.15 }}>
+										{rhForm.formState.isSubmitting ? (
+											<Spinner />
+										) : (
+											"Submit"
+										)}
+									</motion.span>
+								</AnimatePresence>
+							</motion.button>
 						</Button>
 					</div>
 				</form>

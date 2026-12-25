@@ -1,3 +1,4 @@
+import MotionProvider from "@/components/MotionComps/MotionProvider";
 import { inter } from "@/lib/fonts";
 import { Provider } from "jotai";
 import { ReactNode } from "react";
@@ -16,7 +17,7 @@ const RootLayout = ({
 			data-scroll-behavior="smooth">
 			<body className="min-h-screen bg-linear-to-tr from-slate-950 via-gray-900 to-blue-950 bg-fixed">
 				<Provider>
-					{children}
+					<MotionProvider>{children}</MotionProvider>
 
 					<Toaster
 						position="top-center"

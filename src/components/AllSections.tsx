@@ -6,6 +6,7 @@ import { useSetAtom } from "jotai";
 import { useEffect } from "react";
 import ContactForm from "./ContactForm";
 import ExperienceCard from "./ExperienceCard";
+import Reveal from "./MotionComps/Reveal";
 import SectionHeading from "./SectionHeading";
 import SkillCard from "./SkillCard";
 import { Card, CardContent } from "./ui/card";
@@ -53,7 +54,7 @@ const AllSections = () => {
 	}, [setActiveId]);
 
 	return (
-		<div className="font-inter space-y-20 py-12 text-white/80 lg:space-y-28 lg:py-24 lg:short:py-10">
+		<div className="font-inter lg:short:py-10 space-y-20 py-12 text-white/80 lg:space-y-28 lg:py-24">
 			<section
 				id="about"
 				className="scroll-mt-20 space-y-5 lg:scroll-mt-0">
@@ -211,11 +212,13 @@ const AllSections = () => {
 				id="contact">
 				<SectionHeading>Contact</SectionHeading>
 
-				<Card className="rounded-none border-none border-white/10 bg-slate-900/50 shadow-none shadow-gray-950/40 transition-colors duration-300 hover:bg-slate-800/50 hover:shadow-lg">
-					<CardContent>
-						<ContactForm />
-					</CardContent>
-				</Card>
+				<Reveal>
+					<Card className="rounded-none border-none border-white/10 bg-slate-900/50 shadow-none shadow-gray-950/40 transition-colors duration-300 hover:bg-slate-800/50 hover:shadow-lg">
+						<CardContent>
+							<ContactForm />
+						</CardContent>
+					</Card>
+				</Reveal>
 			</section>
 		</div>
 	);
