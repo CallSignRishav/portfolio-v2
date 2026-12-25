@@ -50,7 +50,7 @@ const NavLinks = ({ variant }: PropsType) => {
 										visualDuration: 0.3,
 										bounce: 0.15,
 									}}
-									className="absolute inset-0 bg-slate-700/60"
+									className="absolute inset-0 bg-slate-700/60 shadow-md shadow-white/10"
 								/>
 							)}
 							<span className="relative">{label}</span>

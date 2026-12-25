@@ -128,7 +128,7 @@ const ContactForm = () => {
 							type="submit"
 							size={"lg"}
 							disabled={rhForm.formState.isSubmitting}
-							className="h-11 w-28 cursor-pointer rounded-none bg-slate-200 text-slate-900 transition-colors hover:bg-white focus-visible:ring-blue-400">
+							className="h-11 w-28 cursor-pointer rounded-none bg-slate-200 text-slate-900 shadow-white/10 transition-[background-color,box-shadow] hover:bg-white hover:shadow-md focus-visible:ring-blue-400">
 							<motion.button
 								whileHover={{ y: -2 }}
 								whileTap={{ scale: 0.96 }}>
