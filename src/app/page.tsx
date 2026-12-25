@@ -1,5 +1,6 @@
 import AllSections from "@/components/AllSections";
 import MainHeader from "@/components/Header/MainHeader";
+import NavLinks from "@/components/Header/NavLinks";
 import { env } from "@/lib/env";
 import { Metadata } from "next";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 	keywords:
 		"portfolio, rishav mondal, rishav mondal portfolio, developer portfolio website, portfolio website",
 	openGraph: {
-		images: [`/avira-main-logo-dark.png`],
+		type: "website",
 	},
 };
 
@@ -21,6 +22,12 @@ const page = async () => {
 			<div className="px-5">
 				<div className="mx-auto max-w-7xl py-16 lg:flex lg:justify-between lg:gap-4 lg:py-0">
 					<MainHeader />
+
+					<nav
+						aria-label="Sections"
+						className="font-inter sticky top-0 z-20 -mx-5 mt-10 bg-slate-950/85 px-2 py-1.5 backdrop-blur lg:hidden">
+						<NavLinks variant="bar" />
+					</nav>
 
 					<main className="lg:w-[52%]">
 						<AllSections />

@@ -6,6 +6,7 @@ import { useSetAtom } from "jotai";
 import { useEffect } from "react";
 import ContactForm from "./ContactForm";
 import ExperienceCard from "./ExperienceCard";
+import SectionHeading from "./SectionHeading";
 import SkillCard from "./SkillCard";
 import { Card, CardContent } from "./ui/card";
 
@@ -35,8 +36,8 @@ const AllSections = () => {
 			},
 			{
 				root: null,
-				rootMargin: "0% 0% -50% 0%", // Adjust this for earlier/later trigger
-				threshold: 0.15, // Trigger when 50% of section is visible
+				// A thin line 40% down the screen, so a section's height doesn't matter
+				rootMargin: "-40% 0% -60% 0%",
 			},
 		);
 
@@ -52,21 +53,11 @@ const AllSections = () => {
 	}, [setActiveId]);
 
 	return (
-		<div className="font-inter space-y-28 py-24 text-white/80">
+		<div className="font-inter space-y-20 py-12 text-white/80 lg:space-y-28 lg:py-24 lg:short:py-10">
 			<section
 				id="about"
-				className="space-y-5 text-justify">
-				<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-					<h2 className="text-sm font-bold tracking-[.4rem] text-slate-200 uppercase lg:sr-only">
-						ABOUT
-					</h2>
-				</div>
-
-				<div className="hidden bg-slate-900/75 px-6 py-5 backdrop-blur lg:block">
-					<h2 className="text-lg font-bold tracking-[.4rem] text-slate-200 uppercase">
-						ABOUT
-					</h2>
-				</div>
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0">
+				<SectionHeading>About</SectionHeading>
 
 				<p className="px-5 text-white/50">
 					Hi, I&apos;m{" "}
@@ -160,21 +151,11 @@ const AllSections = () => {
 			</section>
 
 			<section
-				className="space-y-10 text-justify"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
 				id="experience">
-				<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-					<h2 className="text-sm font-bold tracking-[.4rem] text-slate-200 uppercase lg:sr-only">
-						EXPERIENCES
-					</h2>
-				</div>
+				<SectionHeading>Experiences</SectionHeading>
 
-				<div className="hidden bg-slate-900/75 px-6 py-5 backdrop-blur lg:block">
-					<h2 className="text-lg font-bold tracking-[.4rem] text-slate-200 uppercase">
-						Experiences
-					</h2>
-				</div>
-
-				<div className="space-y-8">
+				<div className="space-y-5">
 					{experiences.map((details, index) => {
 						return (
 							<ExperienceCard
@@ -191,19 +172,9 @@ const AllSections = () => {
 			</section>
 
 			{/* <section
-				className="space-y-5 text-justify"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
 				id="projects">
-				<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-					<h2 className="text-sm font-bold tracking-[.4rem] text-slate-200 uppercase lg:sr-only">
-						PROJECTS
-					</h2>
-				</div>
-
-				<div className="hidden bg-slate-900/75 px-6 py-5 backdrop-blur lg:block">
-					<h2 className="text-lg font-bold tracking-[.4rem] text-slate-200 uppercase">
-						Projects
-					</h2>
-				</div>
+				<SectionHeading>Projects</SectionHeading>
 
 				{projects.map((project, index) => {
 					return (
@@ -220,19 +191,9 @@ const AllSections = () => {
 			</section> */}
 
 			<section
-				className="space-y-5 text-justify"
+				className="scroll-mt-20 space-y-5 lg:scroll-mt-0"
 				id="skills">
-				<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-					<h2 className="text-sm font-bold tracking-[.4rem] text-slate-200 uppercase lg:sr-only">
-						SKILLS
-					</h2>
-				</div>
-
-				<div className="hidden bg-slate-900/75 px-6 py-5 backdrop-blur lg:block">
-					<h2 className="text-lg font-bold tracking-[.4rem] text-slate-200 uppercase">
-						Skills
-					</h2>
-				</div>
+				<SectionHeading>Skills</SectionHeading>
 
 				{techSkills.map((skill, index) => {
 					return (
@@ -246,21 +207,11 @@ const AllSections = () => {
 			</section>
 
 			<section
-				className="min-h-[80dvh] space-y-5 text-justify"
+				className="min-h-[80dvh] scroll-mt-20 space-y-5 lg:scroll-mt-0"
 				id="contact">
-				<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-					<h2 className="text-sm font-bold tracking-[.4rem] text-slate-200 uppercase lg:sr-only">
-						CONTACT
-					</h2>
-				</div>
+				<SectionHeading>Contact</SectionHeading>
 
-				<div className="hidden bg-slate-900/75 px-6 py-5 backdrop-blur lg:block">
-					<h2 className="text-lg font-bold tracking-[.4rem] text-slate-200 uppercase">
-						Contact
-					</h2>
-				</div>
-
-				<Card className="rounded-none border-none border-white/10 bg-slate-900/50 shadow-none shadow-gray-950/40 hover:bg-slate-800/50 hover:shadow-lg">
+				<Card className="rounded-none border-none border-white/10 bg-slate-900/50 shadow-none shadow-gray-950/40 transition-colors duration-300 hover:bg-slate-800/50 hover:shadow-lg">
 					<CardContent>
 						<ContactForm />
 					</CardContent>

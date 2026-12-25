@@ -4,7 +4,7 @@ export const experiences = [
 		position: "Full Stack Developer",
 		startDate: "Dec, 2025 - Present",
 		description:
-			"After working project base for Avira Digital Studios, I have been working as a full time React Web Developer with this company. I have resposibilities for building modern web applications.",
+			"After working on a project basis for Avira Digital Studios, I have been working as a full-time React Web Developer with this company. I am responsible for building modern web applications.",
 		technologies: [
 			"Nextjs",
 			"Tailwind CSS",
@@ -21,10 +21,10 @@ export const experiences = [
 	},
 	{
 		company: "Avira Digital Studios, Kolkata, India",
-		position: "Web Developer (Project Base)	",
+		position: "Web Developer (Project-Based)",
 		startDate: "Feb, 2025 - Nov, 2025",
 		description:
-			"I have been working as a full-stack developer with this company. I have resposibilities for building modern web applications. I have to write and managing both frontend and backend code at the same time.",
+			"I worked as a full-stack developer with this company. I was responsible for building modern web applications, writing and managing both frontend and backend code at the same time.",
 		technologies: [
 			"Node.js",
 			"JavaScript",
@@ -41,9 +41,9 @@ export const experiences = [
 	{
 		company: "CIT India, Dum Dum, Kolkata, West Bengal",
 		position: "Web Developer Instructor",
-		startDate: " Nov, 2023 - Jan, 2025",
+		startDate: "Nov, 2023 - Jan, 2025",
 		description:
-			"I build my first real-world website for the institute. Also, I teach HTML, CSS, JavaScript, and everything that came after. It was intense, but I loved every minute of it.",
+			"I built my first real-world website for the institute. I also taught HTML, CSS, JavaScript, and everything that came after. It was intense, but I loved every minute of it.",
 		technologies: [
 			"HTML",
 			"CSS",
@@ -60,9 +60,9 @@ export const experiences = [
 	{
 		company: "SGS Automobiles (HERO SUPERSTOKIST), Guwahati, ASSAM",
 		position: "Billing Operator",
-		startDate: " Apr, 2022 - Jan, 2023",
+		startDate: "Apr, 2022 - Jan, 2023",
 		description:
-			"I was the billing operator for the company. Alos have to maintain the stocks and inventory of the company.",
+			"I was the billing operator for the company. I also had to maintain the stocks and inventory of the company.",
 		technologies: ["Excel", "Word"],
 	},
 ];
@@ -122,7 +122,6 @@ export const techSkills = [
 	{
 		title: "Frontend",
 		items: [
-			"Nodejs",
 			"React",
 			"Nextjs",
 			"Tailwind CSS",

@@ -27,11 +27,15 @@ const ContactForm = () => {
 			email: "",
 			message: "",
 		},
-		mode: "all",
+		mode: "onTouched",
 	});
 
 	const contactFormSubmit = async (fData: ContactFormDataType) => {
-		const { success, message } = await sendEmail(fData);
+		// The request itself can fail, for example when the visitor is offline
+		const { success, message } = await sendEmail(fData).catch(() => ({
+			success: false,
+			message: "Error sending email",
+		}));
 
 		if (!success) {
 			toast.error(message);
@@ -48,6 +52,7 @@ const ContactForm = () => {
 		<>
 			<Form {...rhForm}>
 				<form
+					noValidate
 					onSubmit={rhForm.handleSubmit(contactFormSubmit)}
 					className="space-y-8">
 					<FormField
@@ -60,8 +65,9 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Input
-										className="rounded-none border border-white/20 text-slate-200 focus-visible:border focus-visible:ring-0"
+										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
 										placeholder="Enter your name"
+										autoComplete="name"
 										{...field}
 									/>
 								</FormControl>
@@ -81,8 +87,10 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Input
-										className="rounded-none border border-white/20 text-slate-200 focus-visible:border focus-visible:ring-0"
+										className="h-11 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
 										placeholder="email@example.com"
+										type="email"
+										autoComplete="email"
 										{...field}
 									/>
 								</FormControl>
@@ -102,7 +110,7 @@ const ContactForm = () => {
 								</FormLabel>
 								<FormControl>
 									<Textarea
-										className="min-h-24 rounded-none border border-white/20 text-slate-200 focus-visible:border focus-visible:ring-0"
+										className="min-h-28 rounded-none border-white/20 text-slate-200 placeholder:text-white/50 focus-visible:border-blue-400 focus-visible:ring-blue-400/40"
 										placeholder="Enter your message"
 										{...field}
 									/>
@@ -118,7 +126,7 @@ const ContactForm = () => {
 							type="submit"
 							size={"lg"}
 							disabled={rhForm.formState.isSubmitting}
-							className="w-28 cursor-pointer rounded-none bg-slate-900/75 text-slate-200 shadow-white/10 transition-all ease-in-out hover:bg-slate-900/50 hover:shadow-md active:scale-95">
+							className="h-11 w-28 cursor-pointer rounded-none bg-slate-200 text-slate-900 transition-colors hover:bg-white focus-visible:ring-blue-400">
 							{rhForm.formState.isSubmitting ? (
 								<Spinner />
 							) : (

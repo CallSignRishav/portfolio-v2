@@ -1,55 +1,54 @@
 "use client";
 
 import { activeIdAtom } from "@/lib/atoms";
+import { cn } from "@/lib/utils";
 import { useAtomValue } from "jotai";
 
-const NavLinks = () => {
-	const activeId = useAtomValue(activeIdAtom);
+const links = [
+	{ id: "about", label: "About" },
+	{ id: "experience", label: "Experience" },
+	// { id: "projects", label: "Projects" },
+	{ id: "skills", label: "Skills" },
+	{ id: "contact", label: "Contact" },
+];
+
+type PropsType = {
+	variant: "sidebar" | "bar";
+};
+
+const NavLinks = ({ variant }: PropsType) => {
+	const activeId = useAtomValue(activeIdAtom) || "about";
 
 	return (
-		<>
-			<ul className="space-y-8 text-white">
-				<li>
-					<a
-						href="#about"
-						className={`${activeId === "" ? "scale-105 shadow-md" : ""} ${activeId === "about" ? "scale-105 shadow-md" : ""} bg-slate-900/50 px-6 py-3 shadow-white/10 backdrop-blur-sm transition-all duration-500 ease-in-out`}>
-						ABOUT
-					</a>
-				</li>
+		<ul
+			className={cn(
+				"flex uppercase",
+				variant === "sidebar"
+					? "flex-col items-start gap-3"
+					: "mx-auto max-w-md justify-between text-xs font-medium",
+			)}>
+			{links.map(({ id, label }) => {
+				const isActive = activeId === id;
 
-				<li>
-					<a
-						href="#experience"
-						className={`${activeId === "experience" ? "scale-105 shadow-md" : ""} bg-slate-900/50 px-6 py-3 shadow-white/10 backdrop-blur-sm transition-all duration-500 ease-in-out`}>
-						EXPERIENCE
-					</a>
-				</li>
-
-				{/* <li>
-					<a
-						href="#projects"
-						className={`${activeId === "projects" ? "scale-105 shadow-md" : ""} bg-slate-900/50 px-6 py-3 shadow-white/10 backdrop-blur-sm transition-all duration-500 ease-in-out`}>
-						PROJECTS
-					</a>
-				</li> */}
-
-				<li>
-					<a
-						href="#skills"
-						className={`${activeId === "skills" ? "scale-105 shadow-md" : ""} bg-slate-900/50 px-6 py-3 shadow-white/10 backdrop-blur-sm transition-all duration-500 ease-in-out`}>
-						SKILLS
-					</a>
-				</li>
-
-				<li>
-					<a
-						href="#contact"
-						className={`${activeId === "contact" ? "scale-105 shadow-md" : ""} bg-slate-900/50 px-6 py-3 shadow-white/10 backdrop-blur-sm transition-all duration-500 ease-in-out`}>
-						CONTACT
-					</a>
-				</li>
-			</ul>
-		</>
+				return (
+					<li key={id}>
+						<a
+							href={`#${id}`}
+							aria-current={isActive ? "location" : undefined}
+							className={cn(
+								"relative flex min-h-11 items-center transition-colors duration-300 hover:text-white",
+								variant === "sidebar" ? "px-6" : "px-2.5",
+								isActive ? "text-white" : "text-white/60",
+							)}>
+							{isActive && (
+								<span className="absolute inset-0 bg-slate-700/60" />
+							)}
+							<span className="relative">{label}</span>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
 	);
 };
 
