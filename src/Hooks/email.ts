@@ -1,10 +1,31 @@
 "use server";
 
 import { env } from "@/lib/env";
+import { contactFormSchema } from "@/lib/schemas";
 import { ContactFormDataType } from "@/lib/types";
 import { createTransport } from "nodemailer";
 
+const escapeHtml = (value: string) =>
+	value
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll('"', "&quot;")
+		.replaceAll("'", "&#39;");
+
 export const sendEmail = async (fData: ContactFormDataType) => {
+	// Server actions can be called directly, so the form's own validation isn't enough
+	const parsed = contactFormSchema.safeParse(fData);
+
+	if (!parsed.success) {
+		return {
+			success: false,
+			message: "Please check the form and try again",
+		};
+	}
+
+	const { name, email, message } = parsed.data;
+
 	// Create a transporter
 	const transporter = createTransport({
 		host: "smtp.gmail.com",
@@ -36,21 +57,21 @@ export const sendEmail = async (fData: ContactFormDataType) => {
 										<td style="padding:12px 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a1a1aa">Name</td>
 									</tr>
 									<tr>
-										<td style="padding:0 0 16px;font-size:16px;color:#f4f4f5">${fData.name}</td>
+										<td style="padding:0 0 16px;font-size:16px;color:#f4f4f5">${escapeHtml(name)}</td>
 									</tr>
 									<tr>
 										<td style="padding:12px 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a1a1aa">Email</td>
 									</tr>
 									<tr>
 										<td style="padding:0 0 16px;font-size:16px;color:#f4f4f5">
-											<a href="mailto:${fData.email}" style="color:#f4f4f5;text-decoration:underline">${fData.email}</a>
+											<a href="mailto:${escapeHtml(email)}" style="color:#f4f4f5;text-decoration:underline">${escapeHtml(email)}</a>
 										</td>
 									</tr>
 									<tr>
 										<td style="padding:12px 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#a1a1aa">Message</td>
 									</tr>
 									<tr>
-										<td style="padding:0 0 8px;font-size:15px;line-height:1.6;color:#d4d4d8;white-space:pre-wrap">${fData.message}</td>
+										<td style="padding:0 0 8px;font-size:15px;line-height:1.6;color:#d4d4d8;white-space:pre-wrap">${escapeHtml(message)}</td>
 									</tr>
 								</table>
 							</td>
@@ -72,8 +93,9 @@ export const sendEmail = async (fData: ContactFormDataType) => {
 		await transporter.sendMail({
 			from: env.user,
 			to: env.user,
-			subject: `Email send by - ${fData.email}`,
-			text: `${fData.email}`,
+			replyTo: email,
+			subject: `Email sent by - ${email}`,
+			text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
 			html: html,
 		});
 
